@@ -1,0 +1,87 @@
+@model Atv4.ViewModels.VeiculoViewModel
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0 rounded-3">
+                <div class="card-header bg-primary text-white text-center">
+                    <h3 class="mb-0">Cadastro de Veículos</h3>
+                </div>
+                <div class="card-body p-4">
+
+                    @if (TempData["Sucesso"] != null)
+                    {
+                        <div class="alert alert-success text-center">
+                            @TempData["Sucesso"]
+                        </div>
+                    }
+
+                    <form asp-action="Cadastrar" method="post">
+                        <div class="mb-3">
+                            <label asp-for="Placa" class="form-label"></label>
+                            <input asp-for="Placa" class="form-control" placeholder="Ex: ABC1D23" />
+                            <span asp-validation-for="Placa" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Renavam" class="form-label"></label>
+                            <input asp-for="Renavam" class="form-control" placeholder="11 dígitos" />
+                            <span asp-validation-for="Renavam" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Chassi" class="form-label"></label>
+                            <input asp-for="Chassi" class="form-control" placeholder="17 caracteres" />
+                            <span asp-validation-for="Chassi" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AnoFabricacao" class="form-label"></label>
+                                <input asp-for="AnoFabricacao" class="form-control" />
+                                <span asp-validation-for="AnoFabricacao" class="text-danger"></span>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="AnoModelo" class="form-label"></label>
+                                <input asp-for="AnoModelo" class="form-control" />
+                                <span asp-validation-for="AnoModelo" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TipoCombustivel" class="form-label"></label>
+                            <select asp-for="TipoCombustivel" 
+                                    class="form-select"
+                                    asp-items="Html.GetEnumSelectList<Atv4.ViewModels.TipoCombustivel>()">
+                                <option value="">Selecione...</option>
+                            </select>
+                            <span asp-validation-for="TipoCombustivel" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="ValorSeguro" class="form-label"></label>
+                            <input asp-for="ValorSeguro" class="form-control" placeholder="Ex: 1500,00" />
+                            <span asp-validation-for="ValorSeguro" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="NomeProprietario" class="form-label"></label>
+                            <input asp-for="NomeProprietario" class="form-control" placeholder="Nome completo" />
+                            <span asp-validation-for="NomeProprietario" class="text-danger"></span>
+                        </div>
+
+                        <div class="d-grid mt-4">
+                            <button type="submit" class="btn btn-success btn-lg shadow-sm">
+                                Salvar
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
